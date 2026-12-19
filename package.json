@@ -37,10 +37,10 @@
   "devDependencies": {
     "@types/node": "^20.19.43",
     "@vitest/coverage-v8": "^4.1.12",
-    "lint-staged": "^17.6.2",
-    "postcss": "^8.5.33",
-    "prettier": "^3.10.1",
-    "rimraf": "^6.1.4",
+    "lint-staged": "^17.7.0",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "rimraf": "^6.1.5",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12"
   },
