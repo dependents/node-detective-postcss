@@ -136,6 +136,21 @@ describe('node-detective-postcss', () => {
       });
     });
 
+    it('finds both cursor images in -webkit-image-set() when enabled', () => {
+      const css =
+        ".x { cursor: -webkit-image-set(url('./png/a.png') 1x, url('./png/a@2x.png') 2x) 12 12, auto; }";
+      assert(css, []);
+      assert(css, ['./png/a.png', './png/a@2x.png'], { url: true });
+    });
+
+    it('keeps nested and direct URLs in order while ignoring remote images', () => {
+      assert(
+        '.x { background: url(a.png), image-set(url(b.png) 1x, url(//cdn.example.com/b.png) 2x), url(c.png); }',
+        ['a.png', 'b.png', 'c.png'],
+        { url: true },
+      );
+    });
+
     it('finds url() in @font-face', () => {
       assert(
         '@font-face { font-family: myFirstFont; src: url(sansation_light.woff); }',
