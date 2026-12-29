@@ -71,17 +71,13 @@ function detective(src: string, options: Options = {}): string[] {
   if (!options.url) return references;
 
   root.walkDecls((decl) => {
-    const { nodes } = postCssParseValue(decl.value);
-    const files = nodes
-      .filter((node) => isUrlNode(node))
-      .map((node) => getValueOrUrl(node))
-      .filter(Boolean) as string[];
-
-    for (const file of files) {
+    postCssParseValue(decl.value).walkFuncs((node) => {
+      if (!isUrlNode(node)) return;
+      const file = getValueOrUrl(node);
+      if (!file) return;
       debug('found %s of %s', 'url() in declaration', file);
-    }
-
-    references.push(...files);
+      references.push(file);
+    });
   });
 
   return references;
